@@ -56,6 +56,82 @@ document.addEventListener('DOMContentLoaded', () => {
         el.classList.add('reveal');
         observer.observe(el);
     });
+
+    // ========================================
+    // Lightbox — Selected Work
+    // ========================================
+    const lightbox = document.getElementById('lightbox');
+    const items = Array.from(document.querySelectorAll('.portfolio-grid .portfolio-item'));
+
+    if (lightbox && items.length) {
+        const lbImg = lightbox.querySelector('.lightbox-img');
+        const lbTitle = lightbox.querySelector('.lightbox-caption-title');
+        const lbMeta = lightbox.querySelector('.lightbox-caption-meta');
+        const btnClose = lightbox.querySelector('.lightbox-close');
+        const btnPrev = lightbox.querySelector('.lightbox-prev');
+        const btnNext = lightbox.querySelector('.lightbox-next');
+        const figure = lightbox.querySelector('.lightbox-figure');
+        let currentIndex = 0;
+
+        const show = (index) => {
+            currentIndex = (index + items.length) % items.length;
+            const item = items[currentIndex];
+            const img = item.querySelector('img');
+            const caption = item.dataset.caption || '';
+            const meta = [item.dataset.location, item.dataset.camera, item.dataset.film]
+                .filter(Boolean).join(' \u00b7 ');
+            lbImg.src = img.src;
+            lbImg.alt = img.alt || '';
+            lbTitle.textContent = caption;
+            lbMeta.textContent = meta;
+        };
+
+        const open = (index) => {
+            show(index);
+            lightbox.classList.add('active');
+            lightbox.setAttribute('aria-hidden', 'false');
+            document.body.classList.add('lightbox-open');
+        };
+
+        const close = () => {
+            lightbox.classList.remove('active');
+            lightbox.setAttribute('aria-hidden', 'true');
+            document.body.classList.remove('lightbox-open');
+        };
+
+        items.forEach((item, i) => {
+            item.addEventListener('click', () => open(i));
+        });
+
+        btnClose.addEventListener('click', close);
+        btnPrev.addEventListener('click', (e) => { e.stopPropagation(); show(currentIndex - 1); });
+        btnNext.addEventListener('click', (e) => { e.stopPropagation(); show(currentIndex + 1); });
+
+        // Clicking backdrop (but not the figure) closes
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) close();
+        });
+        figure.addEventListener('click', (e) => e.stopPropagation());
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (!lightbox.classList.contains('active')) return;
+            if (e.key === 'Escape') close();
+            else if (e.key === 'ArrowLeft') show(currentIndex - 1);
+            else if (e.key === 'ArrowRight') show(currentIndex + 1);
+        });
+
+        // Basic touch swipe
+        let touchStartX = 0;
+        figure.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+        figure.addEventListener('touchend', (e) => {
+            const dx = e.changedTouches[0].screenX - touchStartX;
+            if (Math.abs(dx) > 50) show(currentIndex + (dx < 0 ? 1 : -1));
+        }, { passive: true });
+    }
+
     
     // Navbar background on scroll
     const nav = document.querySelector('.nav');

@@ -5,6 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Analogsoul — Analog Film Photography</title>
     <meta name="description" content="Analog film photography in Coimbatore, India. Lifestyle, travel & real life — captured on film. Moody. Quiet. Real.">
+    <link rel="canonical" href="https://analogsoul.in/">
+
+    <!-- Open Graph / Facebook / WhatsApp / iMessage -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Analogsoul">
+    <meta property="og:url" content="https://analogsoul.in/">
+    <meta property="og:title" content="Analogsoul — Analog Film Photography">
+    <meta property="og:description" content="Timeless. Unfiltered. Real. Film photography from Coimbatore, India — portraits, travel & documentary on Leica, Pentax 6x7 and Rolleiflex.">
+    <meta property="og:image" content="https://analogsoul.in/images/hero-beach-sunset.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Analog film photograph — figure wading at sunset, Analogsoul">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Analogsoul — Analog Film Photography">
+    <meta name="twitter:description" content="Timeless. Unfiltered. Real. Film photography from Coimbatore, India.">
+    <meta name="twitter:image" content="https://analogsoul.in/images/hero-beach-sunset.jpg">
+
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230a0a0a'/><text x='50' y='72' font-family='Georgia,serif' font-size='64' fill='%23d4a574' text-anchor='middle'>a</text></svg>">
     <link rel="stylesheet" href="css/style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -50,6 +70,7 @@
                 </div>
                 <div class="about-content">
                     <h2>The Analog Difference</h2>
+                    <p>Analogsoul is the film work of Andreas — also on Instagram as <a href="https://instagram.com/quietgrain.film" target="_blank" rel="noopener" class="about-handle">@quietgrain.film</a>.</p>
                     <p>In a world of instant digital perfection, I choose to slow down. Every frame is shot exclusively on film — Leica MP, Pentax 6x7, Rolleiflex — because some things are worth waiting for.</p>
                     <p>Film captures light differently. Skin tones breathe. Shadows have depth. There's an honesty to grain that pixels can't replicate.</p>
                     <p class="about-location">Based in Coimbatore, India</p>
@@ -69,35 +90,49 @@
             <h2>Selected Work</h2>
             <div class="portfolio-grid">
                 <!-- Row 1: Three horizontals -->
-                <div class="portfolio-item landscape">
+                <div class="portfolio-item landscape" data-caption="Candid portrait" data-location="London, UK" data-camera="Leica MP" data-film="Ilford HP5 400">
                     <img src="images/new-34.jpg" alt="Young woman with wind in her hair, candid" loading="lazy">
                 </div>
-                <div class="portfolio-item landscape">
+                <div class="portfolio-item landscape" data-caption="Waterfront cat" data-location="Istanbul, Türkiye" data-camera="Leica MP" data-film="Kodak Portra 400">
                     <img src="images/new-59.jpg" alt="Street cat with fishermen on Istanbul waterfront" loading="lazy">
                 </div>
-                <div class="portfolio-item landscape">
+                <div class="portfolio-item landscape" data-caption="Fishermen on the promenade" data-location="Istanbul, Türkiye" data-camera="Leica MP" data-film="Ilford HP5 400">
                     <img src="images/new-04.jpg" alt="Fishermen silhouetted on waterfront promenade" loading="lazy">
                 </div>
                 <!-- Row 2: Three verticals — color, B&W, color -->
-                <div class="portfolio-item portrait">
+                <div class="portfolio-item portrait" data-caption="Surfer, morning light" data-location="Sri Lanka" data-camera="Leica MP" data-film="Kodak Portra 400">
                     <img src="images/new-58.jpg" alt="Surfer with board on beach — Sri Lanka" loading="lazy">
                 </div>
-                <div class="portfolio-item portrait">
+                <div class="portfolio-item portrait" data-caption="Elderly couple, mosques on the horizon" data-location="Istanbul, Türkiye" data-camera="Leica MP" data-film="Ilford HP5 400">
                     <img src="images/new-29.jpg" alt="Elderly couple on bench overlooking Istanbul mosques" loading="lazy">
                 </div>
-                <div class="portfolio-item portrait">
+                <div class="portfolio-item portrait" data-caption="Palm, backlit" data-location="Mexico" data-camera="Pentax 6x7" data-film="Kodak Portra 400">
                     <img src="images/new-42.jpg" alt="Palm leaf backlit by tropical sun" loading="lazy">
                 </div>
                 <!-- Row 3: Three horizontals -->
-                <div class="portfolio-item landscape">
+                <div class="portfolio-item landscape" data-caption="Solitude on the river" data-location="Rishikesh, India" data-camera="Pentax 6x7" data-film="Ilford HP5 400">
                     <img src="images/new-47.jpg" alt="Man sitting alone on river pier, mountains in mist — India" loading="lazy">
                 </div>
-                <div class="portfolio-item landscape">
+                <div class="portfolio-item landscape" data-caption="Light through the clouds" data-location="South India" data-camera="Pentax 6x7" data-film="Kodak Portra 400">
                     <img src="images/new-17.jpg" alt="Moody mountain landscape, sun breaking through clouds" loading="lazy">
                 </div>
-                <div class="portfolio-item landscape">
+                <div class="portfolio-item landscape" data-caption="Pontiac GTO interior" data-location="Midlands, UK" data-camera="Leica MP" data-film="Kodak Portra 400">
                     <img src="images/new-27.jpg" alt="Classic Pontiac GTO interior, vintage car on film" loading="lazy">
                 </div>
+            </div>
+
+            <!-- Lightbox -->
+            <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Portfolio image viewer">
+                <button class="lightbox-close" aria-label="Close">&times;</button>
+                <button class="lightbox-prev" aria-label="Previous image">&#8249;</button>
+                <button class="lightbox-next" aria-label="Next image">&#8250;</button>
+                <figure class="lightbox-figure">
+                    <img class="lightbox-img" src="" alt="">
+                    <figcaption class="lightbox-caption">
+                        <span class="lightbox-caption-title"></span>
+                        <span class="lightbox-caption-meta"></span>
+                    </figcaption>
+                </figure>
             </div>
         </div>
     </section>
@@ -225,7 +260,7 @@
 
             <a
                 class="package-cta"
-                href="mailto:quietgrain.film@gmail.com?subject=Film%20Portrait%20Inquiry%20(Coimbatore)&body=Hi%20Andy%2C%0A%0AName%3A%0AInstagram%3A%0AShoot%20type%3A%20(Individual%2FCouple%2FFamily%2FBrand)%0APreferred%20date%2Ftime%3A%0ALocation%20in%20Coimbatore%3A%0AReference%20mood%20(optional)%3A%0A%0AThank%20you!"
+                href="mailto:quietgrain.film@gmail.com?subject=Film%20Portrait%20Inquiry%20(Coimbatore)&body=Hi%20Andreas%2C%0A%0AName%3A%0AInstagram%3A%0AShoot%20type%3A%20(Individual%2FCouple%2FFamily%2FBrand)%0APreferred%20date%2Ftime%3A%0ALocation%20in%20Coimbatore%3A%0AReference%20mood%20(optional)%3A%0A%0AThank%20you!"
             >
                 Book a film portrait (Email)
             </a>
