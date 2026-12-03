@@ -26,8 +26,13 @@ document.addEventListener('DOMContentLoaded', () => {
     // Smooth scroll for anchor links
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function(e) {
+            const href = this.getAttribute('href');
             e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
+            if (href === '#') {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                return;
+            }
+            const target = document.querySelector(href);
             if (target) {
                 target.scrollIntoView({
                     behavior: 'smooth',
@@ -52,18 +57,21 @@ document.addEventListener('DOMContentLoaded', () => {
     }, observerOptions);
     
     // Observe elements
-    document.querySelectorAll('.portfolio-item, .package, .process-step').forEach(el => {
+    document.querySelectorAll('.portfolio-item, .travel-item, .package, .process-step').forEach(el => {
         el.classList.add('reveal');
         observer.observe(el);
     });
 
     // ========================================
-    // Lightbox — Selected Work
+    // Lightbox — Selected Work & Travel Gallery
     // ========================================
     const lightbox = document.getElementById('lightbox');
-    const items = Array.from(document.querySelectorAll('.portfolio-grid .portfolio-item'));
+    const galleryGroups = [
+        Array.from(document.querySelectorAll('.portfolio-grid .portfolio-item')),
+        Array.from(document.querySelectorAll('.travel-gallery .travel-item'))
+    ].filter(group => group.length > 0);
 
-    if (lightbox && items.length) {
+    if (lightbox && galleryGroups.length) {
         const lbImg = lightbox.querySelector('.lightbox-img');
         const lbTitle = lightbox.querySelector('.lightbox-caption-title');
         const lbMeta = lightbox.querySelector('.lightbox-caption-meta');
@@ -71,22 +79,25 @@ document.addEventListener('DOMContentLoaded', () => {
         const btnPrev = lightbox.querySelector('.lightbox-prev');
         const btnNext = lightbox.querySelector('.lightbox-next');
         const figure = lightbox.querySelector('.lightbox-figure');
+        let activeItems = galleryGroups[0];
         let currentIndex = 0;
 
         const show = (index) => {
-            currentIndex = (index + items.length) % items.length;
-            const item = items[currentIndex];
+            currentIndex = (index + activeItems.length) % activeItems.length;
+            const item = activeItems[currentIndex];
             const img = item.querySelector('img');
-            const caption = item.dataset.caption || '';
+            const caption = item.dataset.caption || img.alt || '';
             const meta = [item.dataset.location, item.dataset.camera, item.dataset.film]
                 .filter(Boolean).join(' \u00b7 ');
             lbImg.src = img.src;
             lbImg.alt = img.alt || '';
             lbTitle.textContent = caption;
             lbMeta.textContent = meta;
+            lbMeta.style.display = meta ? '' : 'none';
         };
 
-        const open = (index) => {
+        const open = (group, index) => {
+            activeItems = group;
             show(index);
             lightbox.classList.add('active');
             lightbox.setAttribute('aria-hidden', 'false');
@@ -99,8 +110,10 @@ document.addEventListener('DOMContentLoaded', () => {
             document.body.classList.remove('lightbox-open');
         };
 
-        items.forEach((item, i) => {
-            item.addEventListener('click', () => open(i));
+        galleryGroups.forEach(group => {
+            group.forEach((item, i) => {
+                item.addEventListener('click', () => open(group, i));
+            });
         });
 
         btnClose.addEventListener('click', close);
